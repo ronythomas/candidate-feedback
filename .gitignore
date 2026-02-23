@@ -1,0 +1,14 @@
+# Environment variables — never commit real secrets
+.env
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+frontend/dist/
+
+# Editor / OS
+.DS_Store
+.idea/
+*.swp

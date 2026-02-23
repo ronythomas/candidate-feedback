@@ -1,0 +1,29 @@
+version: '3.9'
+
+# DOCKER_USERNAME and TAG are read from the environment (or .env).
+# Defaults let the file work for local builds without any config.
+#
+# Local build:   docker compose up --build
+# Pull from Hub: DOCKER_USERNAME=yourname docker compose pull && docker compose up
+
+services:
+  backend:
+    image: ${DOCKER_USERNAME:-candidate-feedback}/candidate-feedback-backend:${TAG:-latest}
+    build:
+      context: ./backend
+    restart: unless-stopped
+    environment:
+      - PORT=3001
+      - HF_TOKEN=${HF_TOKEN:-}
+    expose:
+      - "3001"
+
+  frontend:
+    image: ${DOCKER_USERNAME:-candidate-feedback}/candidate-feedback-frontend:${TAG:-latest}
+    build:
+      context: ./frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
